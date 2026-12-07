@@ -1,3 +1,5 @@
 cpp/third_party/
 *.zip
 *.xpi
+.DS_Store
+Thumbs.db

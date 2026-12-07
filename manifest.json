@@ -5,7 +5,7 @@
   "description": "Real-time pitch & speed shifter (Signalsmith Stretch Wasm). Vibecoded for personal use and uploaded as-is—use at your own risk.",
   "browser_specific_settings": {
     "gecko": {
-      "id": "signalsmith-pitch-speed@local",
+      "id": "{08e4ec7d-01cc-41f2-80ed-ae02cab51725}",
       "strict_min_version": "109.0"
     }
   },
@@ -24,8 +24,12 @@
   },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
-      "js": ["content.js"],
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_idle",
       "all_frames": true
     }
