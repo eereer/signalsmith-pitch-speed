@@ -1,0 +1,38 @@
+{
+  "manifest_version": 2,
+  "name": "Signalsmith Pitch & Speed",
+  "version": "1.0.0",
+  "description": "Low-latency real-time pitch shifter and speed controller powered by Signalsmith Stretch WebAssembly.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "signalsmith-pitch-speed@local",
+      "strict_min_version": "109.0"
+    }
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "browser_action": {
+    "default_icon": "icons/icon.svg",
+    "default_title": "Signalsmith Pitch & Speed",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    "worklet.js",
+    "dsp/stretch.wasm"
+  ],
+  "content_security_policy": "script-src 'self'; object-src 'self'"
+}

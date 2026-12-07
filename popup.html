@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signalsmith Pitch &amp; Speed</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="popup">
+    <header class="header">
+      <div class="title-row">
+        <div class="brand">
+          <img src="icons/icon.svg" alt="" class="logo" width="20" height="20" />
+          <h1>Signalsmith</h1>
+        </div>
+        <span id="statusBadge" class="badge badge-muted">Bypassed</span>
+      </div>
+      <div class="meta-row">
+        <span id="domainPill" class="domain-pill" title="Active domain">loading...</span>
+        <span id="mediaCount" class="media-count">0 media</span>
+      </div>
+    </header>
+
+    <div id="bannerNotice" class="banner hidden"></div>
+
+    <section class="card" id="controlsContainer">
+      <div class="control-group">
+        <div class="control-header">
+          <label for="pitchSlider">Pitch</label>
+          <div class="control-actions">
+            <span id="pitchValue" class="readout">+0.0 st</span>
+            <div class="btn-group" role="group" aria-label="Quick pitch steps">
+              <button type="button" id="pitchMinusBtn" class="mini-btn" title="Down 1 semitone">-1</button>
+              <button type="button" id="pitchZeroBtn" class="mini-btn" title="Reset pitch to 0">0</button>
+              <button type="button" id="pitchPlusBtn" class="mini-btn" title="Up 1 semitone">+1</button>
+            </div>
+          </div>
+        </div>
+        <input
+          id="pitchSlider"
+          type="range"
+          min="-12"
+          max="12"
+          step="0.1"
+          value="0"
+        />
+        <div class="scale-labels">
+          <span>-12 st</span>
+          <span>0</span>
+          <span>+12 st</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="control-group">
+        <div class="control-header">
+          <label for="speedSlider">Speed</label>
+          <div class="control-actions">
+            <span id="speedValue" class="readout">1.00&times;</span>
+            <button type="button" id="speedResetBtn" class="mini-btn" title="Reset speed to 1.0x">1.0&times;</button>
+          </div>
+        </div>
+        <input
+          id="speedSlider"
+          type="range"
+          min="0.5"
+          max="2.0"
+          step="0.05"
+          value="1.0"
+        />
+        <div class="scale-labels">
+          <span>0.50&times;</span>
+          <span>1.00&times;</span>
+          <span>2.00&times;</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="toggles-grid">
+        <label class="toggle-item" for="formantToggle">
+          <span class="toggle-text">
+            <span class="toggle-title">Preserve Formants</span>
+            <span class="toggle-sub">Natural vocal timbre</span>
+          </span>
+          <span class="switch">
+            <input id="formantToggle" type="checkbox" />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <label class="toggle-item" for="tonalityToggle">
+          <span class="toggle-text">
+            <span class="toggle-title">Tonality Limit</span>
+            <span class="toggle-sub">8 kHz spectral lock</span>
+          </span>
+          <span class="switch">
+            <input id="tonalityToggle" type="checkbox" checked />
+            <span class="slider"></span>
+          </span>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="control-group">
+        <div class="control-header">
+          <label for="volumeSlider">
+            Volume Boost
+            <span id="makeupHint" class="makeup-hint hidden" title="Includes +1.15x post-stretch makeup gain">+1.15&times;</span>
+          </label>
+          <span id="volumeValue" class="readout">100%</span>
+        </div>
+        <input
+          id="volumeSlider"
+          type="range"
+          min="0"
+          max="200"
+          step="1"
+          value="100"
+        />
+        <div class="scale-labels">
+          <span>0%</span>
+          <span>100%</span>
+          <span>200%</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <button type="button" id="resetBtn" class="reset-btn">Reset to Normal Playback</button>
+    </footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
