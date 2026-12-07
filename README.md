@@ -2,6 +2,8 @@
 
 Low-latency, real-time pitch shifting and playback speed control for any `<video>` or `<audio>` element on the web, powered by [Signalsmith Stretch](https://github.com/Signalsmith-Audio/signalsmith-stretch) (MIT) compiled to standalone WebAssembly (`dsp/stretch.wasm`).
 
+> **Disclaimer:** This project was vibecoded for personal use, and I decided to just upload it as-is. There are no guarantees of ongoing maintenance, browser compatibility, or bug fixes—**use at your own risk**.
+
 ## Architecture Overview
 
 - **Manifest V2 (`manifest.json`)**: Strict CSP (`script-src 'self'; object-src 'self'`) with zero `eval()` or `new Function()`.

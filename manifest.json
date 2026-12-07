@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "name": "Signalsmith Pitch & Speed",
   "version": "1.0.0",
-  "description": "Low-latency real-time pitch shifter and speed controller powered by Signalsmith Stretch WebAssembly.",
+  "description": "Real-time pitch & speed shifter (Signalsmith Stretch Wasm). Vibecoded for personal use and uploaded as-is—use at your own risk.",
   "browser_specific_settings": {
     "gecko": {
       "id": "signalsmith-pitch-speed@local",
