@@ -6,7 +6,10 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "{08e4ec7d-01cc-41f2-80ed-ae02cab51725}",
-      "strict_min_version": "109.0"
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
     }
   },
   "icons": {
